@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo da Velha moderno com IA, placar, efeitos sonoros e animações">
+    <title>Jogo da Velha Tático</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+    </button>
+
+    <!-- Sound Toggle -->
+    <button id="soundToggle" class="sound-toggle" aria-label="Alternar som">
+        <span class="sound-icon" id="soundIcon">🔊</span>
+    </button>
+
+    <!-- ===================== MENU SCREEN ===================== -->
+    <main class="container screen" id="menuScreen">
+        <header>
+            <h1 class="game-title">Jogo da Velha</h1>
+            <p class="subtitle">Tático Edition</p>
+        </header>
+
+        <div class="menu-card glass-panel">
+            <h2 class="menu-heading">Modo de Jogo</h2>
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="2p" id="mode2p">
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-label">2 Jogadores</span>
+                </button>
+                <button class="mode-btn" data-mode="1p" id="mode1p">
+                    <span class="mode-icon">🤖</span>
+                    <span class="mode-label">vs Computador</span>
+                </button>
+            </div>
+
+            <div class="difficulty-section hidden" id="difficultySection">
+                <h3 class="section-label">Dificuldade</h3>
+                <div class="difficulty-selector">
+                    <button class="diff-btn active" data-diff="easy">Fácil</button>
+                    <button class="diff-btn" data-diff="medium">Médio</button>
+                    <button class="diff-btn" data-diff="hard">Impossível</button>
+                </div>
+            </div>
+
+            <div class="names-section">
+                <h3 class="section-label">Jogadores</h3>
+                <div class="name-inputs">
+                    <div class="name-input-group">
+                        <label for="nameX" class="input-label x-color">✕</label>
+                        <input type="text" id="nameX" class="name-input" placeholder="Jogador X" maxlength="12">
+                    </div>
+                    <div class="name-input-group" id="nameOGroup">
+                        <label for="nameO" class="input-label o-color">◯</label>
+                        <input type="text" id="nameO" class="name-input" placeholder="Jogador O" maxlength="12">
+                    </div>
+                </div>
+            </div>
+
+            <div class="series-section">
+                <h3 class="section-label">Formato</h3>
+                <div class="series-selector">
+                    <button class="series-btn active" data-series="0">Livre</button>
+                    <button class="series-btn" data-series="3">Melhor de 3</button>
+                    <button class="series-btn" data-series="5">Melhor de 5</button>
+                </div>
+            </div>
+
+            <div class="first-player-section">
+                <h3 class="section-label">Quem começa?</h3>
+                <div class="first-selector">
+                    <button class="first-btn active" data-first="X">
+                        <span class="x-color">✕</span>
+                    </button>
+                    <button class="first-btn" data-first="O">
+                        <span class="o-color">◯</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <h3 class="section-label">Tempo por jogada</h3>
+                <div class="timer-selector">
+                    <button class="timer-btn active" data-timer="0">Sem limite</button>
+                    <button class="timer-btn" data-timer="10">10s</button>
+                    <button class="timer-btn" data-timer="15">15s</button>
+                    <button class="timer-btn" data-timer="30">30s</button>
+                </div>
+            </div>
+        </div>
+
+        <button id="startGameBtn" class="btn start-btn glass-panel">
+            <span>Iniciar Jogo</span>
+            <span class="btn-arrow">→</span>
+        </button>
+    </main>
+
+    <!-- ===================== GAME SCREEN ===================== -->
+    <main class="container screen hidden" id="gameScreen">
+        <div class="game-header">
+            <button id="backToMenuBtn" class="icon-btn glass-panel" aria-label="Voltar ao menu">←</button>
+            <div class="series-indicator glass-panel" id="seriesIndicator">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+
+        <div class="scoreboard glass-panel">
+            <div class="score-card player-x" id="scoreCardX">
+                <span class="player-label" id="labelX">Jogador X</span>
+                <span class="score-value" id="scoreX">0</span>
+            </div>
+            <div class="score-card ties">
+                <span class="player-label">Empates</span>
+                <span class="score-value" id="scoreTies">0</span>
+            </div>
+            <div class="score-card player-o" id="scoreCardO">
+                <span class="player-label" id="labelO">Jogador O</span>
+                <span class="score-value" id="scoreO">0</span>
+            </div>
+        </div>
+
+        <div class="game-status glass-panel">
+            <p id="statusText">Vez de <span class="current-player x-color">X</span></p>
+            <div class="timer-bar-container hidden" id="timerBarContainer">
+                <div class="timer-bar" id="timerBar"></div>
+                <span class="timer-text" id="timerText">10s</span>
+            </div>
+        </div>
+
+        <div class="board-wrapper">
+            <div class="board glass-panel" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <!-- Strike line for winning animation -->
+            <svg class="strike-line" id="strikeLine" viewBox="0 0 300 300">
+                <line id="strikeLineEl" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+        </div>
+
+        <div class="controls">
+            <button id="resetBtn" class="btn primary-btn glass-panel">Reiniciar Jogo</button>
+            <button id="resetScoreBtn" class="btn secondary-btn glass-panel">Zerar Placar</button>
+        </div>
+
+        <!-- Match History -->
+        <div class="history-section glass-panel" id="historySection">
+            <h3 class="history-title">Histórico de Partidas</h3>
+            <div class="history-list" id="historyList">
+                <p class="history-empty">Nenhuma partida ainda...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================== SERIES RESULT SCREEN ===================== -->
+    <main class="container screen hidden" id="resultScreen">
+        <div class="result-card glass-panel">
+            <div class="trophy-icon" id="trophyIcon">🏆</div>
+            <h2 class="result-title" id="resultTitle">Vitória!</h2>
+            <p class="result-subtitle" id="resultSubtitle">Jogador X venceu a série!</p>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="stat-value x-color" id="resultWinsX">0</span>
+                    <span class="stat-label" id="resultLabelX">Jogador X</span>
+                </div>
+                <div class="result-stat">
+                    <span class="stat-value" id="resultTies">0</span>
+                    <span class="stat-label">Empates</span>
+                </div>
+                <div class="result-stat">
+                    <span class="stat-value o-color" id="resultWinsO">0</span>
+                    <span class="stat-label" id="resultLabelO">Jogador O</span>
+                </div>
+            </div>
+            <div class="result-buttons">
+                <button id="playAgainBtn" class="btn start-btn glass-panel">Jogar Novamente</button>
+                <button id="backMenuBtn" class="btn secondary-btn glass-panel">Menu Principal</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
