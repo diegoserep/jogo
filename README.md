@@ -46,7 +46,7 @@ style.css
 script.js
 ```
 
-Ou acesse online: **[👉 Jogar Agora](#)** *(substitua pelo seu link após o deploy)*
+Ou acesse online: **[👉 Jogar Agora](https://diegoserep.github.io/jogo/)**
 
 ---
 
